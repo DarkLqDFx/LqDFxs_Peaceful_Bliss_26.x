@@ -48,9 +48,6 @@ public class onLivingChangeTarget {
         // Vanilla behavior and for excluded list
         if (data.mobAggression() == 0) return;
 
-        // Preserve mob vs mob
-        if (newTarget != null && !(newTarget instanceof Player)) return;
-
         // Passive to players
         if (data.mobAggression() == 1) {
             event.setNewAboutToBeSetTarget(null);
