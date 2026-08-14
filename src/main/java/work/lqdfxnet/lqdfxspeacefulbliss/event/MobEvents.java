@@ -103,7 +103,7 @@ public class MobEvents {
 
         // Peaceful Nether
         if (Config.peaceful_nether.getAsBoolean() && mob.level().dimension() == Level.NETHER) {
-            AggressionManager.update(mob, new MobAggressionData(0, 0));
+            AggressionManager.update(mob, new MobAggressionData(1, 0));
             return;
         }
 
