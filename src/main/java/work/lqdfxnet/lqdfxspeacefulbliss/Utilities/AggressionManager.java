@@ -17,7 +17,6 @@ public final class AggressionManager {
     public static void update(Mob mob, MobAggressionData data) {
         CACHE.put(mob.getUUID(), data);
         saveToEntity(mob, data);
-        // LqDFxsPeacefulBliss.LOGGER.info("Updated: {} Data: {}", mob.getUUID(), mob.getPersistentData().getCompoundOrEmpty("peaceful_bliss"));
 
     }
 
@@ -34,7 +33,6 @@ public final class AggressionManager {
         CompoundTag root = mob.getPersistentData();
         CompoundTag tag = data.save();
         root.put("peaceful_bliss", tag);
-        // LqDFxsPeacefulBliss.LOGGER.info("Saved to : {} Data: {} ", mob.getUUID(), mob.getPersistentData().getCompoundOrEmpty("peaceful_bliss"));
     }
 
 
