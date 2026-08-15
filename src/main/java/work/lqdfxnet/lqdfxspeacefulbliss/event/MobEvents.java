@@ -8,10 +8,10 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
-import work.lqdfxnet.lqdfxspeacefulbliss.Utilities.MobAggressionData;
 import work.lqdfxnet.lqdfxspeacefulbliss.Config;
-import work.lqdfxnet.lqdfxspeacefulbliss.Utilities.AggressionManager;
 import work.lqdfxnet.lqdfxspeacefulbliss.LqDFxsPeacefulBliss;
+import work.lqdfxnet.lqdfxspeacefulbliss.Utilities.AggressionManager;
+import work.lqdfxnet.lqdfxspeacefulbliss.Utilities.MobAggressionData;
 
 @EventBusSubscriber(modid = LqDFxsPeacefulBliss.MODID)
 public class MobEvents {
@@ -102,8 +102,8 @@ public class MobEvents {
         }
 
         // Peaceful Nether
-        if (Config.peaceful_nether.getAsBoolean() && mob.level().dimension() == Level.NETHER) {
-            AggressionManager.update(mob, new MobAggressionData(1, 0));
+        if (!Config.peaceful_nether.getAsBoolean() && mob.level().dimension() == Level.NETHER) {
+            AggressionManager.update(mob, new MobAggressionData(0, 0));
             return;
         }
 
