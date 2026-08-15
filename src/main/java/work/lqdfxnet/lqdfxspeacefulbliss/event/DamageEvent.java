@@ -1,22 +1,24 @@
 package work.lqdfxnet.lqdfxspeacefulbliss.event;
 
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import work.lqdfxnet.lqdfxspeacefulbliss.Config;
 import work.lqdfxnet.lqdfxspeacefulbliss.LqDFxsPeacefulBliss;
 import work.lqdfxnet.lqdfxspeacefulbliss.Utilities.AggressionManager;
 import work.lqdfxnet.lqdfxspeacefulbliss.Utilities.MobAggressionData;
-import work.lqdfxnet.lqdfxspeacefulbliss.Utilities.getSource;
 
-public class onLivingAttack {
+public class DamageEvent {
 
     @SubscribeEvent
     public static void onLivingDamage(LivingDamageEvent.Pre event) {
 
-        Entity whoDealt = getSource.damageSource(event.getSource());
+        Entity whoDealt = damageSource(event.getSource());
         if (whoDealt == null) return;
         if ((whoDealt instanceof Mob mob) && (event.getEntity() instanceof Mob mobA)) {
             mobA.setTarget(mob);
@@ -62,6 +64,26 @@ public class onLivingAttack {
             data.setLastAggressionTimestamp(now);
             AggressionManager.update(mob, data);
         }
+    }
+
+    private static Entity damageSource(DamageSource source) {
+        Entity sourceEntity = source.getEntity();
+        Entity directEntity = source.getDirectEntity();
+
+        //Melee
+        if (sourceEntity instanceof Player player) { return player; }
+        if (sourceEntity instanceof Mob mob) { return mob; }
+
+        // Projectile owner
+        if (directEntity instanceof Projectile proj && proj.getOwner() instanceof Player player) return player;
+        if (directEntity instanceof Projectile proj && proj.getOwner() instanceof Player player) return player;
+
+        // Thrown items
+        if (directEntity instanceof ThrowableItemProjectile tip && tip.getOwner() instanceof Mob mob) return mob;
+        if (directEntity instanceof ThrowableItemProjectile tip && tip.getOwner() instanceof Mob mob) return mob;
+
+        return null;
+
     }
 
 }

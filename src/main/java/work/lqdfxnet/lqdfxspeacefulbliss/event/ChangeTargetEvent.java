@@ -13,7 +13,7 @@ import work.lqdfxnet.lqdfxspeacefulbliss.Config;
 import work.lqdfxnet.lqdfxspeacefulbliss.LqDFxsPeacefulBliss;
 
 @EventBusSubscriber(modid = LqDFxsPeacefulBliss.MODID)
-public class onLivingChangeTarget {
+public class ChangeTargetEvent {
 
     @SubscribeEvent
     public static void livingChangeTarget(LivingChangeTargetEvent event) {

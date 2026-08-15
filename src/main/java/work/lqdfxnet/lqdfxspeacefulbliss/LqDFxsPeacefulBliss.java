@@ -45,8 +45,8 @@ public class LqDFxsPeacefulBliss {
 
         modEventBus.addListener(this::commonSetup);
         NeoForge.EVENT_BUS.register(this);
-        NeoForge.EVENT_BUS.register(onLivingAttack.class);
-        NeoForge.EVENT_BUS.register(onLivingChangeTarget.class);
+        NeoForge.EVENT_BUS.register(DamageEvent.class);
+        NeoForge.EVENT_BUS.register(ChangeTargetEvent.class);
         NeoForge.EVENT_BUS.register(MobEvents.class);
 
         // Register deferred registries
