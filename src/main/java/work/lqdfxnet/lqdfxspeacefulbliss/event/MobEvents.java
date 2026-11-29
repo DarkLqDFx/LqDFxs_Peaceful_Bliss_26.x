@@ -81,7 +81,7 @@ public class MobEvents {
         EntitySpawnReason type = event.getSpawnType();
 
         // Overworld Surface Spawns
-        if (Config.no_surface_spawns.getAsBoolean() && mob.getType() == EntityType.CREEPER || mob.getType() == EntityType.SKELETON || mob.getType() == EntityType.ZOMBIE ) {
+        if (Config.no_surface_spawns.getAsBoolean() && mob.getType() == EntityTypes.CREEPER || mob.getType() == EntityTypes.SKELETON || mob.getType() == EntityTypes.ZOMBIE ) {
             BlockPos pos =  event.getEntity().getOnPos();
             if (event.getLevel().canSeeSky(pos)) {
                 event.setSpawnCancelled(true);

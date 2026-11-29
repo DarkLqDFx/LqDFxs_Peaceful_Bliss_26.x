@@ -2,7 +2,6 @@ package work.lqdfxnet.lqdfxspeacefulbliss;
 
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.util.Tuple;
 import net.minecraft.world.item.CreativeModeTab;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -34,7 +33,7 @@ public class LqDFxsPeacefulBliss {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     // Tick scheduler queue
-    private static final Collection<Tuple<Runnable, Integer>> workQueue = new ConcurrentLinkedQueue<>();
+    //private static final Collection<Tuple<Runnable, Integer>> workQueue = new ConcurrentLinkedQueue<>();
 
     // Create a Deferred Registers
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
@@ -57,7 +56,7 @@ public class LqDFxsPeacefulBliss {
 
         // Register config
         modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
-        modContainer.registerConfig(ModConfig.Type.SERVER, Config.SPEC);
+        modContainer.registerConfig(ModConfig.Type.SYNCED, Config.SPEC);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
@@ -72,26 +71,39 @@ public class LqDFxsPeacefulBliss {
     }
 
     // Tick Scheduler
+    private static final class ScheduledWork {
+        private final Runnable action;
+        private int ticksLeft;
+
+        private ScheduledWork(Runnable action, int ticksLeft) {
+            this.action = action;
+            this.ticksLeft = ticksLeft;
+        }
+    }
+
+    private static final Collection<ScheduledWork> workQueue = new ConcurrentLinkedQueue<>();
+
     public static void queueServerWork(int ticks, Runnable action) {
         if (Thread.currentThread().getThreadGroup() == SidedThreadGroups.SERVER) {
-            workQueue.add(new Tuple<>(action, ticks));
+            workQueue.add(new ScheduledWork(action, ticks));
         }
     }
 
     @SubscribeEvent
     public void tick(ServerTickEvent.Post event) {
 
-        List<Tuple<Runnable, Integer>> ready = new ArrayList<>();
+        List<ScheduledWork> ready = new ArrayList<>();
 
         workQueue.forEach(work -> {
-            work.setB(work.getB() - 1);
-            if (work.getB() <= 0) {
+            work.ticksLeft--;
+            if (work.ticksLeft <= 0) {
                 ready.add(work);
             }
         });
 
-        ready.forEach(e -> e.getA().run());
+        // Remove first, then run: anything a task queues while running waits for the next tick
         workQueue.removeAll(ready);
+        ready.forEach(work -> work.action.run());
     }
 
 }
